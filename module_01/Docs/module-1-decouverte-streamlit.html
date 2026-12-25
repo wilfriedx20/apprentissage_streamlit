@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Streamlit, module 1 : découverte et affichage</title>
+<style>
+:root{--i:#43358f;--s:#e0a100;--t:#22212b;--l:#e4e2ee;--f:#f6f5fa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.65 "Segoe UI",system-ui,sans-serif;color:var(--t)}
+#bar{position:fixed;top:0;left:0;height:5px;width:0;background:var(--s);z-index:9}
+nav{position:fixed;top:0;bottom:0;width:250px;overflow:auto;background:var(--f);padding:24px 14px;border-right:1px solid var(--l)}
+nav a{display:block;padding:5px 10px;color:var(--t);text-decoration:none;border-left:3px solid transparent;font-size:15px}
+nav a.on{border-color:var(--s);color:var(--i);font-weight:600;background:#fff}
+main{margin-left:250px;max-width:860px;padding:30px 36px 90px}
+h1,h2,h3{line-height:1.25;color:var(--i)}h2{margin-top:52px;border-bottom:2px solid var(--l);padding-bottom:6px}
+section{scroll-margin-top:12px}
+.code{position:relative;margin:12px 0}pre{background:#24213a;color:#f3f1ff;padding:40px 16px 16px;border-radius:8px;overflow-x:auto;font:14px/1.55 Consolas,monospace;margin:0}
+.copy{position:absolute;right:8px;top:7px;border:0;border-radius:5px;padding:3px 10px;cursor:pointer}
+code{font-family:Consolas,monospace}p code,li code,td code{background:var(--f);padding:1px 5px;border-radius:4px}
+.sim{border:1px solid #c9c7d6;border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.sim>b{display:block;background:#ececf2;padding:4px 12px;font:13px Consolas,monospace}
+.app{padding:12px 24px 18px;font-family:"Source Sans 3","Segoe UI",sans-serif;color:#31333f}
+.app h1,.app h2,.app h3,.app h4{color:#31333f;margin:10px 0;border:0}.app p{margin:8px 0}
+.note{font-size:13px;color:#66647a;margin:0 0 16px}
+.tip{border-left:4px solid var(--s);background:#fff9e8;padding:10px 16px;margin:14px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--l);padding:6px 10px;text-align:left}
+.m{font-size:34px;line-height:1.2}.up{color:#14804a;background:#e5f6ec;border-radius:12px;padding:1px 9px;font-size:14px}
+.al{padding:11px 14px;border-radius:8px;margin:8px 0}
+.ok{background:#e5f6ec;color:#146c3f}.in{background:#e6f0fb;color:#0b4f8a}.wa{background:#fff7d6;color:#7a5b00}.er{background:#fdeaea;color:#8f2020}
+.exo{border:1px solid var(--i);border-radius:9px;padding:4px 18px 14px;margin:18px 0}
+summary{display:inline-block;cursor:pointer;background:var(--i);color:#fff;padding:7px 16px;border-radius:6px;list-style:none}
+.done{display:block;margin:14px 0;font-weight:600}input[type=checkbox]{width:18px;height:18px;vertical-align:-3px;accent-color:var(--i)}
+#top{position:fixed;right:16px;bottom:16px;background:var(--i);color:#fff;border:0;border-radius:6px;padding:9px 14px;cursor:pointer}
+@media(max-width:800px){nav{position:static;width:auto;max-height:230px}main{margin:0;padding:18px 16px 80px}}
+.hero{background:linear-gradient(120deg,#33276f,#5b4ab5);border-radius:14px;padding:22px 28px;border-bottom:5px solid var(--s)}.hero h1,.hero p{color:#fff;margin:6px 0}
+h2::after{content:"";display:block;width:56px;height:3px;background:var(--s);margin:0 0 -8px}tr:nth-child(even) td{background:#fbfaff}
+nav a small{float:right;color:#77748c}nav a.fini::before{content:"✓ ";color:#14804a}nav progress,#pg{accent-color:var(--i);width:100%}
+</style></head><body>
+<div id="bar"></div>
+<nav aria-label="Sommaire"><strong>Module 1 sur 7</strong><p id="lvl" style="margin:6px 0"></p><progress id="pg2"></progress><div id="toc"></div></nav>
+<main>
+<header class="hero"><h1>Découvrir Streamlit, l’installer et afficher ses premiers éléments</h1>
+<p>Deux séances d’environ une heure : A, préparer son projet (jusqu’à Git) ; B, afficher et construire. Objectif : préparer un projet propre, lancer une application sous Windows avec VS Code et y afficher du texte, des données et des messages.</p></header>
+<p class="note">Les cadres « localhost:8501 » sont des <strong>simulations HTML</strong> du résultat, pas une application Python exécutée. L’apparence réelle peut légèrement varier selon la version et le thème.</p>
+
+<section id="parcours" data-t="Parcours global"><h2>Parcours global</h2>
+<p>Ce plan est la référence pour toute la formation. Il reste inclus dans chaque module. Le projet fil rouge, <strong>IrisLab</strong>, explore puis prédit des espèces de fleurs iris.</p>
+<div class="scroll"><table><tr><th>Module</th><th>Notions</th><th>IrisLab devient…</th></tr>
+<tr><td><b>1. Découverte (ici)</b></td><td>Environnement, requirements, Git, affichage</td><td>Une page de présentation</td></tr>
+<tr><td>2. Interactions</td><td>Réexécution, widgets, formulaires</td><td>Une page qui réagit aux saisies</td></tr>
+<tr><td>3. État</td><td>Session State, callbacks</td><td>Une application qui mémorise un historique</td></tr>
+<tr><td>4. Mise en page</td><td>Sidebar, colonnes, onglets, pages, graphiques</td><td>Une application à plusieurs vues</td></tr>
+<tr><td>5. Mini-dashboard</td><td>Filtres, indicateurs, <code>st.cache_data</code></td><td>Un tableau de bord</td></tr>
+<tr><td>6. Machine Learning</td><td>Joblib, <code>st.cache_resource</code>, prédiction</td><td>Un outil de prédiction</td></tr>
+<tr><td>7. Finalisation</td><td>Organisation des fichiers, déploiement</td><td>Une application en ligne</td></tr></table></div><h3>Rien au module 7 sans préparation</h3><p>Chaque élément nécessaire à la fin est introduit plus tôt. Les modules suivants doivent respecter ce tableau.</p><div class="scroll"><table><tr><th>Élément</th><th>Découvert</th><th>Réutilisé</th></tr><tr><td>Environnement virtuel, <code>requirements.txt</code></td><td>M1</td><td>M3, M7</td></tr><tr><td>Configuration de la page</td><td>M1</td><td>M4, M7</td></tr><tr><td>Fonctions Python pour découper le code</td><td>M2</td><td>M4 à M7</td></tr><tr><td>Git : commit, <code>.gitignore</code></td><td>M1</td><td>M3 à M7</td></tr><tr><td>Plusieurs fichiers, imports, thème <code>config.toml</code></td><td>M4</td><td>M5 à M7</td></tr><tr><td>Compte GitHub et envoi du code</td><td>M4</td><td>M5, M7</td></tr><tr><td>Chemins avec <code>pathlib</code>, gestion des erreurs, <code>st.stop</code></td><td>M5</td><td>M6, M7</td></tr><tr><td>Secrets (<code>secrets.toml</code>)</td><td>M5</td><td>M7</td></tr><tr><td>Modèle Joblib, versions de scikit-learn</td><td>M6</td><td>M7</td></tr><tr><td>Test automatique avec <code>AppTest</code></td><td>M6</td><td>M7</td></tr><tr><td>Déploiement, lecture des journaux, README</td><td>M7</td><td>Après la formation</td></tr></table></div></section>
+
+<section data-m="4" id="principe" data-t="Comment ça marche"><h2>Comment fonctionne Streamlit</h2>
+<p>Streamlit transforme un script Python en application web, sans écrire de HTML ni de JavaScript. La commande <code>streamlit run app.py</code> démarre un <strong>serveur local</strong> sur votre PC, puis le navigateur affiche la page, généralement à l’adresse <code>http://localhost:8501</code>.</p><div class="sim"><b>Terminal (simulation)</b><pre style="padding:14px;border-radius:0">app.py  →  serveur Streamlit (Python, sur votre PC)  ⇄  navigateur (affichage)
+
+1. streamlit run app.py   démarre le serveur
+2. le script s’exécute de haut en bas
+3. chaque appel st.… envoie un élément au navigateur
+4. après une modification ou une interaction, le script est réexécuté</pre></div><p>Fermer l’onglet n’arrête pas le serveur. Et comme le script est réexécuté, une variable ordinaire repart de zéro : vous gérerez cela au module 3.</p>
+<p>Le script est lu <strong>de haut en bas</strong> : l’ordre des instructions est l’ordre d’affichage. Quand vous modifiez et enregistrez le fichier, Streamlit propose de relancer le script (menu en haut à droite : activez « Always rerun » pour le faire automatiquement).</p></section>
+
+<section data-m="12" id="env" data-t="Environnement virtuel"><h2>Créer son environnement privé</h2><p>Un <strong>environnement virtuel</strong> est un dossier qui contient un Python et des bibliothèques réservés à un projet. Vous n’y installez que ce dont ce projet a besoin, sans gêner les autres.</p><p>Installez Python, VS Code et son extension Python. Créez le dossier <code>irislab</code>, ouvrez-le (<em>Fichier &gt; Ouvrir le dossier</em>), puis <em>Terminal &gt; Nouveau terminal</em>.</p><div class="code"><pre class="sh">python --version
+python -m venv .venv
+.venv\Scripts\Activate.ps1</pre></div><div class="sim"><b>Terminal (simulation)</b><pre style="padding:14px;border-radius:0">PS C:\...\irislab> .venv\Scripts\Activate.ps1
+(.venv) PS C:\...\irislab></pre></div><div class="tip">Si PowerShell bloque l’activation : <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>. Sur un PC professionnel, demandez l’accord de l’administrateur.</div><div class="scroll"><table><tr><th>Besoin</th><th>Commande</th></tr><tr><td>Vérifier quel Python est utilisé (le chemin doit contenir .venv)</td><td><code>python -c "import sys; print(sys.executable)"</code></td></tr><tr><td>Voir les bibliothèques installées</td><td><code>python -m pip list</code></td></tr><tr><td>Installer ou retirer une bibliothèque</td><td><code>python -m pip install nom</code> / <code>python -m pip uninstall nom</code></td></tr><tr><td>Quitter l’environnement</td><td><code>deactivate</code></td></tr></table></div><p>Dans VS Code : <code>Ctrl+Maj+P</code>, « Python: Select Interpreter », choisissez celui de <code>.venv</code>. Un environnement abîmé se supprime et se recrée : votre code n’est pas dedans.</p></section>
+
+<section data-m="6" id="install" data-t="Installation"><h2>Installer et lancer sous Windows</h2>
+<p>Exemples vérifiés avec Streamlit 1.69.0. Avec <code>(.venv)</code> visible dans le terminal :</p><div class="code"><pre class="sh">python -m pip install streamlit==1.69.0
+streamlit version</pre></div><p><code>pip</code> installe aussi les bibliothèques dont Streamlit dépend, dont pandas.</p><p>Créez le fichier <code>app.py</code> :</p>
+<div class="code"><pre class="py">import streamlit as st  # "st" est l'alias habituel
+
+st.title("Bonjour Streamlit")
+st.write("Mon application fonctionne.")</pre></div>
+<div class="code"><pre>streamlit run app.py</pre></div>
+<div class="sim"><b>localhost:8501</b><div class="app"><h1>Bonjour Streamlit</h1><p>Mon application fonctionne.</p></div></div><p class="note">Simulation HTML</p>
+<ul><li>Au premier lancement, un e-mail peut être demandé : appuyez sur Entrée pour passer.</li><li>Pour arrêter : cliquez dans le terminal puis <code>Ctrl + C</code>.</li><li>Pour relancer : flèche haut, puis Entrée. Dans un nouveau terminal, réactivez d’abord <code>.venv</code>.</li><li>Si <code>streamlit</code> n’est pas reconnu : <code>python -m streamlit run app.py</code>.</li></ul></section>
+
+<section data-m="8" id="deps" data-t="requirements.txt"><h2>Créer requirements.txt</h2><p>Ce fichier liste les bibliothèques du projet pour les réinstaller ailleurs. Version courte, écrite à la main dans un fichier <code>requirements.txt</code> à la racine :</p><div class="code"><pre class="txt">streamlit==1.69.0
+pandas</pre></div><p>Version complète, qui fige tout ce qui est installé, dépendances comprises :</p><div class="code"><pre class="sh">python -m pip freeze | Out-File -Encoding utf8 requirements.txt</pre></div><p><code>Out-File -Encoding utf8</code> évite l’encodage UTF-16 de certains PowerShell. Pour apprendre, préférez la version courte, plus lisible. Réinstallation :</p><div class="code"><pre class="sh">python -m pip install -r requirements.txt</pre></div></section>
+
+<section data-m="20" id="git" data-t="Git et .gitignore"><h2>Git et .gitignore</h2><p>Git enregistre l’historique du code. Installez « Git for Windows », puis rouvrez VS Code. <code>.gitignore</code> liste ce que Git ne doit pas suivre. Créez-le à la racine (nouveau fichier nommé exactement <code>.gitignore</code>) :</p><div class="code"><pre class="txt">.venv/
+.env
+__pycache__/
+*.pyc
+.streamlit/secrets.toml</pre></div><div class="scroll"><table><tr><th>Ligne</th><th>Pourquoi l’ignorer</th></tr><tr><td><code>.venv/</code></td><td>L’environnement : lourd et propre à votre PC</td></tr><tr><td><code>.env</code></td><td>Fichier de variables privées (mots de passe, clés), différent de <code>.venv</code></td></tr><tr><td><code>__pycache__/</code>, <code>*.pyc</code></td><td>Fichiers générés par Python</td></tr><tr><td><code>.streamlit/secrets.toml</code></td><td>Secrets de Streamlit (module 5)</td></tr></table></div><p>Initialisez ensuite le dépôt. Les deux lignes <code>config</code> se font une seule fois, avec votre nom et votre e-mail :</p><div class="code"><pre class="sh">git config --global user.name "Votre Nom"
+git config --global user.email "vous@exemple.com"
+git init
+git status
+git add .
+git commit -m "Préparation du projet"</pre></div><div class="sim"><b>Terminal (simulation)</b><pre style="padding:14px;border-radius:0">Untracked files:
+  .gitignore
+  app.py
+  requirements.txt
+
+(.venv n’apparaît pas : il est ignoré)</pre></div><p><code>init</code> crée le dépôt, <code>status</code> montre ce qui a changé, <code>add</code> sélectionne et <code>commit</code> enregistre. Lisez toujours <code>status</code> avant <code>add</code>.</p><div class="tip">Ajouter une ligne au <code>.gitignore</code> ne retire pas un fichier déjà suivi. Pour le retirer de Git en le gardant sur le disque : <code>git rm --cached .env</code>, puis commit. Un secret déjà publié doit être remplacé. Depuis Python 3.13, <code>.venv</code> contient son propre <code>.gitignore</code> ; gardez quand même votre ligne.</div><div class="exo"><h3>Exercice 0 : prouver que tout est ignoré</h3><p>Créez un fichier <code>.env</code> contenant <code>CLE=test</code>. Vérifiez qu’il n’apparaît pas dans <code>git status</code>, et trouvez la règle qui l’ignore.</p><details><summary>Voir la correction</summary><div class="code"><pre class="sh">git status
+git check-ignore -v .env</pre></div><p>La seconde commande affiche le fichier, le numéro de ligne et la règle : ici <code>.gitignore:2:.env</code>.</p></details><label class="done"><input type="checkbox" data-k="exo0" data-n="Exercice 0"> Exercice réalisé</label></div></section>
+
+<section data-m="4" id="config" data-t="Onglet et page"><h2>Configurer l’onglet et la page</h2><p><code>st.set_page_config</code> règle ce qui entoure le contenu. Placez-le juste après les imports : on voit tout de suite la configuration. Fichier <code>ex_config.py</code> (<code>streamlit run ex_config.py</code>) :</p><div class="code"><pre class="py">import streamlit as st
+
+st.set_page_config(
+    page_title="IrisLab",   # nom de l'onglet
+    page_icon="🌸",         # icône de l'onglet
+    layout="centered",      # "wide" utilise toute la largeur
+)
+st.title("Ma page configurée")</pre></div><div class="sim"><b>🌸 IrisLab (onglet) | localhost:8501</b><div class="app"><h1>Ma page configurée</h1></div></div><p class="note">Simulation HTML. Essayez ensuite <code>"wide"</code> et agrandissez la fenêtre : la différence se voit avec du contenu large.</p></section>
+
+<section data-m="10" id="texte" data-t="Titres et texte"><h2>Titres et texte</h2>
+<p><code>st.title</code> donne le titre de la page, <code>st.header</code> et <code>st.subheader</code> structurent les parties. <code>st.markdown</code> met en forme (<code>**gras**</code>, <code>*italique*</code>, listes), <code>st.caption</code> écrit une petite note et <code>st.write</code> affiche presque n’importe quel objet.</p>
+<p>Fichier <code>ex_texte.py</code>, à lancer avec <code>streamlit run ex_texte.py</code> :</p>
+<div class="code"><pre class="py">import streamlit as st
+
+st.title("IrisLab")                       # titre principal
+st.header("Présentation")                 # grande partie
+st.subheader("Les espèces")               # sous-partie
+st.markdown("Trois espèces **d'iris** :") # ** = gras
+st.markdown("- setosa\n- versicolor\n- virginica")  # \n = retour à la ligne
+st.write("Nombre d'espèces :", 3)         # plusieurs valeurs acceptées
+st.caption("Version 1")                   # petite note grise</pre></div>
+<div class="sim"><b>localhost:8501</b><div class="app"><h1>IrisLab</h1><h2>Présentation</h2><h3>Les espèces</h3><p>Trois espèces <strong>d’iris</strong> :</p><ul><li>setosa</li><li>versicolor</li><li>virginica</li></ul><p>Nombre d’espèces : 3</p><p class="note">Version 1</p></div></div><p class="note">Simulation HTML</p>
+<div class="exo"><h3>Exercice 1 : votre carte de visite (5 min)</h3><p>Dans <code>exo1.py</code>, affichez votre prénom en titre, une partie « Mes compétences », une liste de trois compétences dont une en gras, puis une note avec l’année.</p>
+<details><summary>Voir la correction</summary><div class="code"><pre class="py">import streamlit as st
+
+st.title("Awa")
+st.header("Mes compétences")
+st.markdown("- **Python**\n- Analyse de données\n- Machine Learning")
+st.caption("Profil 2026")</pre></div><p>Lancez avec <code>streamlit run exo1.py</code>. À retenir : un seul titre principal, et une ligne commençant par <code>-</code> devient une puce.</p></details>
+<label class="done"><input type="checkbox" data-k="exo1" data-n="Exercice 1"> Exercice réalisé</label></div></section>
+
+<section data-m="11" id="donnees" data-t="Données et métriques"><h2>Données et métriques</h2>
+<p><code>st.dataframe</code> affiche un tableau interactif (tri, défilement), adapté à l’exploration. <code>st.table</code> affiche un tableau statique, adapté à un petit récapitulatif. <code>st.metric</code> met en avant un chiffre clé, avec une variation facultative (<code>delta</code>).</p>
+<p>Fichier <code>ex_donnees.py</code> (<code>streamlit run ex_donnees.py</code>) :</p>
+<div class="code"><pre class="py">import pandas as pd
+import streamlit as st
+
+# Un dictionnaire : une clé = une colonne
+df = pd.DataFrame({
+    "espèce": ["setosa", "versicolor", "virginica"],
+    "pétale (cm)": [1.4, 4.7, 6.0],
+})
+
+st.dataframe(df, hide_index=True)  # masque les numéros de ligne
+st.metric(label="Fleurs observées", value=150, delta="+10")
+st.table(df.head(2))               # deux premières lignes</pre></div>
+<div class="sim"><b>localhost:8501</b><div class="app scroll"><table><tr><th>espèce</th><th>pétale (cm)</th></tr><tr><td>setosa</td><td>1.4</td></tr><tr><td>versicolor</td><td>4.7</td></tr><tr><td>virginica</td><td>6</td></tr></table><p>Fleurs observées<br><span class="m">150</span><br><span class="up">↑ +10</span></p><table><tr><th></th><th>espèce</th><th>pétale (cm)</th></tr><tr><th>0</th><td>setosa</td><td>1.4000</td></tr><tr><th>1</th><td>versicolor</td><td>4.7000</td></tr></table></div></div><p class="note">Simulation HTML. Le format des décimales peut différer. Les chiffres de la métrique sont fictifs.</p>
+<h3>Lire le code des données</h3><div class="scroll"><table><tr><th>Instruction</th><th>Ce qu’elle fait</th><th>Quand l’utiliser</th></tr><tr><td><code>import pandas as pd</code></td><td>Charge pandas sous l’alias <code>pd</code></td><td>Dès qu’il y a un tableau</td></tr><tr><td><code>pd.DataFrame({...})</code></td><td>Construit le tableau, colonne par colonne</td><td>Listes de même longueur</td></tr><tr><td><code>st.dataframe</code></td><td>Tableau triable et défilable</td><td>Explorer beaucoup de lignes</td></tr><tr><td><code>st.table</code></td><td>Affiche toutes les lignes, sans interaction</td><td>Petit résumé</td></tr><tr><td><code>delta="+10"</code></td><td>Flèche verte ; une valeur négative donne du rouge</td><td>Montrer une évolution</td></tr></table></div><div class="exo"><h3>Exercice 2 : suivi des ventes (6 min)</h3><p>Dans <code>exo2.py</code>, créez un tableau de trois produits avec leurs ventes, affichez-le sans index, puis affichez le total dans une métrique calculée avec pandas.</p>
+<details><summary>Voir la correction</summary><div class="code"><pre class="py">import pandas as pd
+import streamlit as st
+
+ventes = pd.DataFrame({"produit": ["Riz", "Maïs", "Mil"], "ventes": [120, 80, 50]})
+st.title("Suivi des ventes")
+st.dataframe(ventes, hide_index=True)
+total = int(ventes["ventes"].sum())  # 250, converti en entier Python
+st.metric("Total des ventes", total)</pre></div><p>Le total est calculé, jamais recopié à la main : il reste juste si les données changent.</p></details>
+<label class="done"><input type="checkbox" data-k="exo2" data-n="Exercice 2"> Exercice réalisé</label></div></section>
+
+<section data-m="6" id="messages" data-t="Messages et code"><h2>Messages et blocs de code</h2>
+<p>Les quatre messages colorés informent l’utilisateur selon la situation. <code>st.code</code> montre du code sans l’exécuter.</p>
+<p>Fichier <code>ex_messages.py</code> (<code>streamlit run ex_messages.py</code>) :</p>
+<div class="code"><pre class="py">import streamlit as st
+
+st.success("Données chargées")      # réussite
+st.info("150 fleurs disponibles")   # information
+st.warning("Modèle non chargé")     # attention
+st.error("Fichier introuvable")     # erreur
+st.code("total = 2 + 3", language="python")</pre></div>
+<div class="sim"><b>localhost:8501</b><div class="app"><div class="al ok">Données chargées</div><div class="al in">150 fleurs disponibles</div><div class="al wa">Modèle non chargé</div><div class="al er">Fichier introuvable</div><pre style="background:#f5f6f8;color:#31333f;padding:14px">total = 2 + 3</pre></div></div><p class="note">Simulation HTML</p><p><strong>Comment choisir ?</strong> <code>success</code> confirme une action, <code>info</code> guide, <code>warning</code> signale un risque sans bloquer, <code>error</code> annonce un échec. Ces fonctions affichent seulement un message : <code>st.error</code> n’arrête pas le script.</p><div class="exo"><h3>Exercice 4 : un message selon la situation (3 min)</h3><p>Dans <code>exo4.py</code>, créez <code>nb = 80</code>. Affichez un succès si <code>nb</code> vaut au moins 100, sinon un avertissement. Testez ensuite avec 120.</p><details><summary>Voir la correction</summary><div class="code"><pre class="py">import streamlit as st
+
+nb = 80
+if nb >= 100:
+    st.success(f"Assez de données : {nb} fleurs")
+else:
+    st.warning(f"Peu de données : {nb} fleurs")</pre></div><p>Streamlit s’utilise avec du Python ordinaire : un <code>if</code> décide ce qui s’affiche. La f-string insère la valeur dans le texte.</p></details><label class="done"><input type="checkbox" data-k="exo4" data-n="Exercice 4"> Exercice réalisé</label></div></section>
+
+<section data-m="25" id="projet" data-t="Projet IrisLab"><h2>Projet fil rouge : IrisLab, version 1</h2>
+<div class="exo"><h3>Exercice 3 : assembler la page (10 min)</h3><p>Remplacez le contenu de <code>irislab/app.py</code>. Configurez l’onglet (titre « IrisLab », icône 🌸). La page doit contenir : le titre « IrisLab », une phrase de présentation, un message d’information « Version 1 : données d’exemple », une partie « Aperçu » avec un tableau des trois espèces (longueur des pétales : 1.4, 4.7, 6.0) et une métrique « Espèces » calculée à partir du tableau.</p>
+<div class="sim"><b>Résultat à obtenir</b><div class="app scroll"><h1>IrisLab</h1><p>Explorer les mesures de fleurs iris.</p><div class="al in">Version 1 : données d’exemple</div><h2>Aperçu</h2><table><tr><th>espèce</th><th>pétale (cm)</th></tr><tr><td>setosa</td><td>1.4</td></tr><tr><td>versicolor</td><td>4.7</td></tr><tr><td>virginica</td><td>6</td></tr></table><p>Espèces<br><span class="m">3</span></p></div></div><p class="note">Simulation HTML</p>
+<details><summary>Voir la correction</summary><div class="code"><pre class="py">import pandas as pd
+import streamlit as st
+
+st.set_page_config(page_title="IrisLab", page_icon="🌸")
+st.title("IrisLab")
+st.write("Explorer les mesures de fleurs iris.")
+st.info("Version 1 : données d'exemple")
+
+st.header("Aperçu")
+df = pd.DataFrame({
+    "espèce": ["setosa", "versicolor", "virginica"],
+    "pétale (cm)": [1.4, 4.7, 6.0],
+})
+st.dataframe(df, hide_index=True)
+st.metric("Espèces", df["espèce"].nunique())  # compte les valeurs distinctes</pre></div><p><code>streamlit run app.py</code>. Les imports sont en haut, les données sont créées avant d’être affichées. Gardez ce fichier : le module 2 le fera évoluer.</p></details>
+<label class="done"><input type="checkbox" data-k="exo3" data-n="Exercice 3 (IrisLab)"> Exercice réalisé</label></div><div class="exo"><h3>Défi : analyser avant d’afficher (15 min)</h3><p>Dans <code>defi.py</code>, partez de six fleurs (pétales : 1.4 et 1.5 pour setosa, 4.7 et 4.5 pour versicolor, 6.0 et 5.8 pour virginica). Affichez la moyenne générale, l’espèce à la plus grande moyenne avec son écart à la moyenne générale, puis les moyennes par espèce. Aucun résultat ne doit être écrit à la main.</p><div class="sim"><b>Résultat à obtenir (simulation)</b><div class="app scroll"><h1>IrisLab : analyse</h1><p>Moyenne générale<br><span class="m">3.98 cm</span></p><p>Record : virginica<br><span class="m">5.90 cm</span><br><span class="up">↑ +1.92 cm</span></p><div class="scroll"><table><tr><th>espèce</th><th>pétale (cm)</th></tr><tr><td>setosa</td><td>1.45</td></tr><tr><td>versicolor</td><td>4.6</td></tr><tr><td>virginica</td><td>5.9</td></tr></table></div></div></div><p></p><details><summary>Voir la correction</summary><div class="code"><pre class="py">import pandas as pd
+import streamlit as st
+
+df = pd.DataFrame({
+    "espèce": ["setosa", "setosa", "versicolor", "versicolor", "virginica", "virginica"],
+    "pétale (cm)": [1.4, 1.5, 4.7, 4.5, 6.0, 5.8],
+})
+
+# 1. une ligne par espèce, avec sa moyenne
+moyennes = df.groupby("espèce", as_index=False)["pétale (cm)"].mean().round(2)
+generale = df["pétale (cm)"].mean()
+# 2. la ligne dont la moyenne est la plus grande
+record = moyennes.loc[moyennes["pétale (cm)"].idxmax()]
+ecart = record["pétale (cm)"] - generale
+
+st.title("IrisLab : analyse")
+st.metric("Moyenne générale", f"{generale:.2f} cm")
+st.metric(f"Record : {record['espèce']}", f"{record['pétale (cm)']:.2f} cm", f"{ecart:+.2f} cm")
+st.dataframe(moyennes, hide_index=True)</pre></div><p><code>groupby</code> regroupe par espèce, <code>idxmax</code> trouve la ligne du maximum et <code>+.2f</code> affiche le signe avec deux décimales. Calculez d’abord, affichez ensuite.</p></details><label class="done"><input type="checkbox" data-k="defi" data-n="Défi"> Exercice réalisé</label></div></section>
+
+<section data-m="3" id="prepa" data-t="Pour la suite"><h2>Aide et structure du projet</h2><p><strong>Consulter l’aide.</strong> Dans un script, cette instruction affiche la documentation d’une fonction, avec ses paramètres :</p><div class="code"><pre class="py">import streamlit as st
+
+st.help(st.metric)</pre></div><div class="sim"><b>localhost:8501</b><div class="app"><p><code>metric(label, value, delta=None, …)</code></p><p class="note">Suivi de la description de la fonction</p></div></div><p class="note">Simulation HTML abrégée</p><p>Votre projet à la fin de ce module :</p><div class="code"><pre class="txt">irislab/
+├── .git/              historique Git (créé par git init)
+├── .gitignore         fichiers que Git doit ignorer
+├── .venv/             environnement (ne pas partager)
+├── app.py             l’application IrisLab
+└── requirements.txt   les bibliothèques nécessaires</pre></div></section>
+
+<section id="erreurs" data-t="Erreurs fréquentes"><h2>Erreurs fréquentes et bons réflexes</h2>
+<ul><li>Lancer <code>python app.py</code> : aucune page ne s’ouvre. Utilisez <code>streamlit run app.py</code>.</li><li>Nommer un fichier <code>streamlit.py</code> : il masque la bibliothèque et casse l’import.</li><li><code>File does not exist</code> : le terminal n’est pas dans le bon dossier (vérifiez avec <code>dir</code>).</li><li><code>ModuleNotFoundError</code> : activez <code>.venv</code> et choisissez-le dans VS Code (<code>Ctrl+Maj+P</code>, « Python: Select Interpreter »).</li><li>Page inchangée : enregistrez avec <code>Ctrl + S</code>.</li></ul></section>
+
+<section id="quiz" data-t="Auto-évaluation"><h2>Vérifiez votre compréhension</h2><p>Répondez à voix haute avant d’ouvrir.</p><p>Dans quel ordre les éléments s’affichent-ils ?</p><details><summary>Réponse</summary><p>Dans l’ordre des instructions, de haut en bas.</p></details><p>Quelle commande lance <code>app.py</code> ?</p><details><summary>Réponse</summary><p><code>streamlit run app.py</code></p></details><p><code>st.dataframe</code> ou <code>st.table</code> pour explorer 500 lignes ?</p><details><summary>Réponse</summary><p><code>st.dataframe</code> : on peut trier et défiler.</p></details><p>Comment arrêter le serveur ?</p><details><summary>Réponse</summary><p><code>Ctrl + C</code> dans le terminal.</p></details></section>
+
+<section id="suivi" data-t="Où j’en suis"><h2>Où j’en suis</h2>
+<p id="count"></p><progress id="pg" style="width:100%"></progress>
+<p><b>Terminé :</b> <span id="yes"></span></p><p><b>Reste à faire :</b> <span id="no"></span></p><p><b>Prochaine étape :</b> <span id="next"></span></p>
+<button id="raz">Réinitialiser ma progression</button>
+<p class="note">La progression est enregistrée dans ce navigateur, sur cet appareil. Elle ne suit pas le fichier envoyé ailleurs et disparaît si les données du navigateur sont effacées. Certains navigateurs ne la conservent pas pour un fichier local.</p></section>
+
+<section id="suite" data-t="Prochain module"><h2>Préparation du prochain module</h2>
+<p>Vous réutiliserez <code>app.py</code>, le DataFrame et les messages. Vous découvrirez la réexécution du script à chaque interaction, les boutons, listes déroulantes, curseurs, champs de saisie et <code>st.form</code>.</p>
+<p>Quand vous avez terminé, renvoyez ce fichier HTML (et votre <code>app.py</code> si vous l’avez modifié), puis demandez le module 2. Les cases cochées ne sont pas incluses dans le fichier : indiquez en une phrase les exercices réussis ou difficiles.</p></section>
+</main>
+<button id="top">Haut de page</button>
+<script>
+const $=s=>document.querySelectorAll(s),secs=[...$("section")],K="streamlit-m1";
+let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+secs.forEach(s=>{toc.insertAdjacentHTML("beforeend",`<a href="#${s.id}">${s.dataset.t}${s.dataset.m?`<small>${s.dataset.m} min</small>`:""}</a>`);
+ if(!["suivi","suite","parcours","projet"].includes(s.id))s.insertAdjacentHTML("beforeend",`<label class="done"><input type="checkbox" data-k="${s.id}" data-n="${s.dataset.t}"> Section étudiée</label>`)});
+const boxes=[...$("input[data-k]")];
+function maj(){const r=boxes.filter(b=>b.checked).length/boxes.length;pg2.max=1;pg2.value=r;lvl.textContent=`${Math.round(r*100)} % : ${r==1?"iris en fleur":r>=.6?"bouton":r>=.25?"pousse":"graine"}`;
+ secs.forEach(s=>{const c=[...s.querySelectorAll("input[data-k]")];document.querySelector(`#toc a[href="#${s.id}"]`).classList.toggle("fini",c.length>0&&c.every(b=>b.checked))});
+ const y=boxes.filter(b=>b.checked),n=boxes.filter(b=>!b.checked),f=a=>a.map(b=>b.dataset.n).join(", ")||"rien pour l’instant";
+ count.textContent=`${y.length} étapes sur ${boxes.length}`;pg.max=boxes.length;pg.value=y.length;yes.textContent=f(y);no.textContent=n.length?f(n):"tout est fait";
+ next.textContent=n.length?n[0].dataset.n:"demander le module 2 (widgets et formulaires)"}
+boxes.forEach(b=>{b.checked=!!st[b.dataset.k];b.onchange=()=>{st[b.dataset.k]=b.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}maj()}});maj();
+raz.onclick=()=>{if(raz.dataset.ok){st={};boxes.forEach(b=>b.checked=false);try{localStorage.removeItem(K)}catch(e){}delete raz.dataset.ok;raz.textContent="Réinitialiser ma progression";maj()}else{raz.dataset.ok=1;raz.textContent="Cliquez encore pour confirmer"}};
+$(".code").forEach(c=>{const b=document.createElement("button");b.className="copy";b.textContent="Copier";c.append(b);
+ b.onclick=async()=>{const t=c.querySelector("pre").textContent;let ok=true;
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();ok=document.execCommand("copy");a.remove()}
+  b.textContent=ok?"Copié":"Échec : sélectionnez le code";setTimeout(()=>b.textContent="Copier",1500)}});
+function scr(){const h=document.documentElement,max=h.scrollHeight-innerHeight;bar.style.width=(max?scrollY/max*100:0)+"%";
+ let cur=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight/3)cur=s});if(scrollY>=max-4)cur=secs.at(-1);
+ $("#toc a").forEach(a=>a.classList.toggle("on",a.hash==="#"+cur.id))}
+addEventListener("scroll",scr);scr();document.getElementById("top").onclick=()=>scrollTo(0,0);
+</script></body></html>
