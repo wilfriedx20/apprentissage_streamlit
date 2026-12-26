@@ -1,0 +1,184 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Streamlit, module 2 : widgets et formulaires</title><style>
+:root{--i:#43358f;--s:#e0a100;--t:#22212b;--l:#e4e2ee;--f:#f6f5fa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.65 "Segoe UI",system-ui,sans-serif;color:var(--t)}
+#bar{position:fixed;top:0;left:0;height:5px;width:0;background:var(--s);z-index:9}
+nav{position:fixed;top:0;bottom:0;width:250px;overflow:auto;background:var(--f);padding:24px 14px;border-right:1px solid var(--l)}
+nav a{display:block;padding:5px 10px;color:var(--t);text-decoration:none;border-left:3px solid transparent;font-size:15px}
+nav a.on{border-color:var(--s);color:var(--i);font-weight:600;background:#fff}
+main{margin-left:250px;max-width:860px;padding:30px 36px 90px}
+h1,h2,h3{line-height:1.25;color:var(--i)}h2{margin-top:52px;border-bottom:2px solid var(--l);padding-bottom:6px}
+section{scroll-margin-top:12px}
+.code{position:relative;margin:12px 0}pre{background:#24213a;color:#f3f1ff;padding:40px 16px 16px;border-radius:8px;overflow-x:auto;font:14px/1.55 Consolas,monospace;margin:0}
+.copy{position:absolute;right:8px;top:7px;border:0;border-radius:5px;padding:3px 10px;cursor:pointer}
+code{font-family:Consolas,monospace}p code,li code,td code{background:var(--f);padding:1px 5px;border-radius:4px}
+.sim{border:1px solid #c9c7d6;border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.sim>b{display:block;background:#ececf2;padding:4px 12px;font:13px Consolas,monospace}
+.app{padding:12px 24px 18px;font-family:"Source Sans 3","Segoe UI",sans-serif;color:#31333f}
+.app h1,.app h2,.app h3,.app h4{color:#31333f;margin:10px 0;border:0}.app p{margin:8px 0}
+.note{font-size:13px;color:#66647a;margin:0 0 16px}
+.tip{border-left:4px solid var(--s);background:#fff9e8;padding:10px 16px;margin:14px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--l);padding:6px 10px;text-align:left}
+.m{font-size:34px;line-height:1.2}.up{color:#14804a;background:#e5f6ec;border-radius:12px;padding:1px 9px;font-size:14px}
+.al{padding:11px 14px;border-radius:8px;margin:8px 0}
+.ok{background:#e5f6ec;color:#146c3f}.in{background:#e6f0fb;color:#0b4f8a}.wa{background:#fff7d6;color:#7a5b00}.er{background:#fdeaea;color:#8f2020}
+.exo{border:1px solid var(--i);border-radius:9px;padding:4px 18px 14px;margin:18px 0}
+summary{display:inline-block;cursor:pointer;background:var(--i);color:#fff;padding:7px 16px;border-radius:6px;list-style:none}
+.done{display:block;margin:14px 0;font-weight:600}input[type=checkbox]{width:18px;height:18px;vertical-align:-3px;accent-color:var(--i)}
+#top{position:fixed;right:16px;bottom:16px;background:var(--i);color:#fff;border:0;border-radius:6px;padding:9px 14px;cursor:pointer}
+@media(max-width:800px){nav{position:static;width:auto;max-height:230px}main{margin:0;padding:18px 16px 80px}}
+.hero{background:linear-gradient(120deg,#33276f,#5b4ab5);border-radius:14px;padding:22px 28px;border-bottom:5px solid var(--s)}.hero h1,.hero p{color:#fff;margin:6px 0}
+h2::after{content:"";display:block;width:56px;height:3px;background:var(--s);margin:0 0 -8px}tr:nth-child(even) td{background:#fbfaff}
+nav a small{float:right;color:#77748c}nav a.fini::before{content:"✓ ";color:#14804a}nav progress,#pg{accent-color:var(--i);width:100%}
+.f{border:1px solid #d5d4de;background:#f0f2f6;border-radius:7px;padding:6px 11px;margin:3px 0 12px}.b{display:inline-block;border:1px solid #c9c7d6;border-radius:8px;padding:5px 14px}.tag{display:inline-block;background:var(--i);color:#fff;border-radius:5px;padding:0 8px;margin-right:5px}.tr{height:5px;background:linear-gradient(90deg,#ff4b4b 35%,#ddd 35%);margin:6px 0 14px}.form{border:1px solid #d5d4de;border-radius:9px;padding:12px}h2::after{margin:4px 0 0}@media(max-width:800px){#top{font-size:0!important}#top::after{content:'\2191';font-size:18px}}nav a{display:flex;gap:4px;align-items:baseline}nav a small{float:none;margin-left:auto;flex:none}main{min-width:0;overflow-wrap:break-word}.f{min-height:40px;overflow-wrap:anywhere}.try{border-left:4px solid var(--i);background:var(--f);padding:9px 14px;margin:14px 0}.sl{position:relative;height:5px;margin:10px 8px 18px}.sl i{position:absolute;top:-5px;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:#ff4b4b}@media(max-width:800px){table{font-size:13px}td,th{padding:4px 6px}.app{padding:10px 12px}#top{right:8px;bottom:8px;padding:6px 10px}}</style></head><body><div id="bar"></div><nav aria-label="Sommaire"><strong>Module 2 sur 7</strong><p id="lvl" style="margin:6px 0"></p><progress id="pg2"></progress><div id="toc"></div></nav><main><header class="hero"><h1>Widgets, interactions et formulaires</h1><p>Environ 75 à 85 minutes ; l’import CSV peut être gardé pour plus tard. Objectif : recueillir des saisies, réagir, valider, et faire évoluer IrisLab.</p></header><section id="rerun" data-t="La règle à comprendre" data-m="10"><h2>La règle à comprendre</h2><p>Un <strong>widget</strong> est un élément avec lequel on agit. Il fait deux choses : il s’affiche et il <strong>renvoie une valeur</strong> Python. À chaque interaction, Streamlit <strong>relance tout le script de haut en bas</strong> ; le widget renvoie alors sa nouvelle valeur.</p><p>Pour tous les exemples : dans le dossier <code>irislab</code>, environnement activé, créez <code>demo.py</code>, remplacez son contenu à chaque exemple, puis lancez la commande. Aucune nouvelle bibliothèque. Arrêt : <code>Ctrl+C</code> ; relance : même commande. La page s’ouvre sur <code>http://localhost:8501</code>.</p><div class="code"><pre class="sh">.venv\Scripts\Activate.ps1
+streamlit run demo.py</pre></div><div class="code"><pre class="py">import streamlit as st
+
+compteur = 0                      # recréé à chaque exécution
+if st.button("Ajouter 1"):        # True juste après le clic
+    compteur += 1
+st.write("Compteur :", compteur)</pre></div><div class="sim"><b>Résultat (simulation HTML)</b><div class="app scroll"><p><span class="b">Ajouter 1</span></p><p>Compteur : 1</p></div></div><p>Cliquez dix fois : le résultat reste <strong>1</strong>, car <code>compteur</code> repart de 0 à chaque exécution. De plus, le bouton redevient <code>False</code> dès qu’une autre interaction relance le script. Le module 3 (Session State) résout ce problème de mémoire. Utilisez un bouton pour <em>déclencher une action</em>, pas pour conserver un choix.</p><table><tr><th>Action</th><th>Bouton renvoie</th><th>Affiché</th></tr><tr><td>ouverture</td><td>False</td><td>0</td></tr><tr><td>clic</td><td>True</td><td>1</td></tr><tr><td>nouveau clic</td><td>True</td><td>1</td></tr><tr><td>relance par un autre widget</td><td>False</td><td>0</td></tr></table><div class="try"><b>À explorer :</b> ajoutez <code>st.write('script exécuté')</code> en haut, puis un slider. Observez ce qui change à chaque action.</div></section><section id="saisie" data-t="Saisir du texte et des nombres" data-m="12"><h2>Saisir du texte et des nombres</h2><table><tr><th>Widget</th><th>Renvoie</th><th>Usage</th></tr><tr><td>text_input</td><td>str, vide au départ</td><td>nom, recherche</td></tr><tr><td>number_input</td><td>int ou float</td><td>valeur précise</td></tr><tr><td>slider</td><td>nombre (ou couple)</td><td>explorer une plage</td></tr></table><div class="code"><pre class="py">import streamlit as st
+
+nom = st.text_input("Nom de la fleur", placeholder="Ex. : Fleur A")
+longueur = st.number_input("Longueur du pétale (cm)",
+    min_value=0.5, max_value=8.0, value=4.0, step=0.1)
+largeur = st.slider("Largeur du pétale (cm)", 0.1, 2.5, 1.0, 0.1)
+
+if nom.strip():                   # ignore un texte vide ou d'espaces
+    st.success(f"{nom} : {longueur:.1f} × {largeur:.1f} cm")
+else:
+    st.info("Saisissez un nom.")</pre></div><div class="sim"><b>Résultat (simulation HTML)</b><div class="app scroll">Nom de la fleur<div class="f"><span style="color:#888">Ex. : Fleur A</span></div>Longueur du pétale (cm)<div class="f">4.00 &nbsp; − +</div>Largeur du pétale (cm) : <b>1.0</b><div class="sl" style="background:linear-gradient(90deg,#ff4b4b 37.5%,#ddd 37.5%)"><i style="left:37.5%"></i></div><div class="al in">Saisissez un nom.</div></div></div><p>Pour le slider, les arguments sont dans l’ordre : minimum, maximum, valeur initiale, pas. Gardez des types cohérents : tous <code>float</code> ou tous <code>int</code>. Le texte est pris en compte après <em>Entrée</em> ou un clic ailleurs. Avec <code>value=None</code>, un <code>number_input</code> démarre vide et renvoie <code>None</code> : testez <code>is None</code>, car 0 peut être une vraie valeur.</p><h3>Les paramètres à connaître</h3><table><tr><th>Paramètre</th><th>Effet</th></tr><tr><td><code>value</code> / <code>index</code> / <code>default</code></td><td>valeur de départ (saisie / liste / multiselect)</td></tr><tr><td><code>help</code></td><td>bulle d’aide</td></tr><tr><td><code>disabled=True</code></td><td>widget grisé</td></tr><tr><td><code>key</code></td><td>identifiant unique ; servira avec Session State</td></tr><tr><td><code>label_visibility</code></td><td><code>'collapsed'</code> masque le libellé ; gardez un libellé clair dans le code</td></tr></table><div class="try"><b>À explorer :</b> passez au slider <code>value=(0.5, 1.5)</code> : il devient une plage et renvoie un couple, à lire avec <code>bas, haut = …</code>.</div><div class="exo"><h3>Exercice 1 : surface d’un pétale (5 min)</h3><p>Demandez une longueur et une largeur avec deux sliders, puis affichez la métrique « Surface approchée » (longueur × largeur). Au-delà de 6 cm², ajoutez un avertissement « Grand pétale ».</p><div class="sim"><b>Résultat (simulation HTML)</b><div class="app scroll">Longueur (cm) : <b>5.0</b><div class="sl" style="background:linear-gradient(90deg,#ff4b4b 60.0%,#ddd 60.0%)"><i style="left:60.0%"></i></div>Largeur (cm) : <b>1.5</b><div class="sl" style="background:linear-gradient(90deg,#ff4b4b 58.333333333333336%,#ddd 58.333333333333336%)"><i style="left:58.333333333333336%"></i></div><p>Surface approchée<br><span class='m'>7.50 cm²</span></p><div class="al wa">Grand pétale</div></div></div><details><summary>Voir la correction</summary><div class="code"><pre class="py">import streamlit as st
+
+longueur = st.slider("Longueur (cm)", 0.5, 8.0, 5.0, 0.1)
+largeur = st.slider("Largeur (cm)", 0.1, 2.5, 1.5, 0.1)
+surface = longueur * largeur
+st.metric("Surface approchée", f"{surface:.2f} cm²")
+if surface &gt; 6:
+    st.warning("Grand pétale")</pre></div><p>Aucun bouton n’est nécessaire : bouger un slider relance le script, donc le calcul.</p></details><label class="done"><input type="checkbox" data-k="e1" data-n="Exercice 1 : surface d’un pétale (5 min)"> Exercice réalisé</label></div></section><section id="choix" data-t="Proposer des choix" data-m="12"><h2>Proposer des choix</h2><p><code>radio</code> : peu d’options, toutes visibles. <code>selectbox</code> : une option dans une liste. <code>multiselect</code> : plusieurs options, renvoyées dans une liste. <code>checkbox</code> : oui ou non.</p><div class="code"><pre class="py">import streamlit as st
+
+espece = st.selectbox("Espèce", ["setosa", "versicolor", "virginica"],
+    index=None, placeholder="Choisir…")   # None tant que rien n'est choisi
+unite = st.radio("Unité", ["cm", "mm"], horizontal=True)
+details = st.checkbox("Voir le détail", help="Affiche les valeurs brutes")
+
+if espece is None:
+    st.info("Choisissez une espèce.")
+    st.stop()                             # arrête ici cette exécution
+longueurs = {"setosa": 1.4, "versicolor": 4.7, "virginica": 6.0}
+valeur = longueurs[espece] * (10 if unite == "mm" else 1)
+st.metric("Pétale", f"{valeur:.1f} {unite}")
+if details:
+    st.write(longueurs)</pre></div><div class="sim"><b>Résultat (simulation HTML)</b><div class="app scroll">Espèce<div class="f"><span style="color:#888">Choisir…</span> <span style="float:right">⌄</span></div><p>Unité<br>🔴 cm &nbsp; ⚪ mm</p><p>☐ Voir le détail ⓘ</p><div class="al in">Choisissez une espèce.</div></div></div><p><code>st.stop()</code> évite d’exécuter la suite avec une donnée absente. Deux widgets identiques (même type, mêmes paramètres) provoquent une erreur d’identifiant : donnez à chacun un <code>key=</code> unique.</p><p><code>st.toggle('Mode expert')</code> est un interrupteur : comme <code>checkbox</code>, il renvoie <code>True</code> ou <code>False</code>.</p><div class="sim"><b>Résultat (simulation HTML)</b><div class="app scroll"><p>⚪━ Mode expert</p></div></div><div class="try"><b>À explorer :</b> retirez <code>index=None</code> : quelle espèce est choisie au départ ? Le message s’affiche-t-il encore ?</div><div class="exo"><h3>Exercice 2 : filtrer un tableau (7 min)</h3><p>Avec un tableau des trois espèces (pétales 1.4, 4.7, 6.0), proposez un multiselect, toutes les espèces cochées au départ. Affichez les lignes choisies. Si la liste est vide, affichez un avertissement.</p><div class="sim"><b>Résultat (simulation HTML)</b><div class="app scroll">Espèces<div class="f"><span class="tag">setosa ×</span><span class="tag">virginica ×</span></div><table><tr><th>espèce</th><th>pétale (cm)</th></tr><tr><td>setosa</td><td>1.4</td></tr><tr><td>virginica</td><td>6.0</td></tr></table></div></div><details><summary>Voir la correction</summary><div class="code"><pre class="py">import pandas as pd
+import streamlit as st
+
+df = pd.DataFrame({"espèce": ["setosa", "versicolor", "virginica"],
+                   "pétale (cm)": [1.4, 4.7, 6.0]})
+noms = df["espèce"].tolist()
+choix = st.multiselect("Espèces", noms, default=noms)
+if choix:
+    st.dataframe(df[df["espèce"].isin(choix)], hide_index=True)
+else:
+    st.warning("Choisissez au moins une espèce.")</pre></div><p><code>isin</code> crée le filtre booléen. <code>df</code> n’est pas modifié : on affiche seulement une sélection. La simulation montre le cas où versicolor a été retirée.</p></details><label class="done"><input type="checkbox" data-k="e2" data-n="Exercice 2 : filtrer un tableau (7 min)"> Exercice réalisé</label></div></section><section id="form" data-t="Regrouper dans un formulaire" data-m="10"><h2>Regrouper dans un formulaire</h2><p>Sans formulaire, chaque changement relance le script. Avec <code>st.form</code>, les valeurs sont envoyées <strong>ensemble</strong> au clic sur le bouton d’envoi. C’est le bon choix pour les caractéristiques d’une prédiction.</p><div class="code"><pre class="py">import streamlit as st
+
+with st.form("fiche"):            # clé unique du formulaire
+    nom = st.text_input("Nom")
+    nombre = st.number_input("Nombre de fleurs", 1, 100, 1)
+    envoye = st.form_submit_button("Valider")
+
+if envoye:
+    if not nom.strip():
+        st.error("Le nom est obligatoire.")
+    else:
+        st.success(f"{nom} : {nombre} fleur(s)")</pre></div><div class="sim"><b>Résultat (simulation HTML)</b><div class="app scroll"><div class="form">Nom<div class="f">&nbsp;</div>Nombre de fleurs<div class="f">1 &nbsp; − +</div><p><span class="b">Valider</span></p></div><div class="al er">Le nom est obligatoire.</div><p class='note'>État montré : après un clic avec un nom vide.</p></div></div><ul><li>Chaque formulaire a besoin d’un <code>st.form_submit_button</code> ; <code>st.button</code> y est interdit.</li><li><code>envoye</code> ne vaut <code>True</code> que pour l’exécution qui suit l’envoi : le message disparaît à la prochaine relance.</li><li>Un affichage qui doit réagir en direct se place hors du formulaire.</li><li><code>clear_on_submit=True</code> vide les champs, même si la saisie est invalide : à utiliser avec prudence.</li><li><code>enter_to_submit=False</code> empêche l’envoi avec Entrée.</li><li><code>type='primary'</code> met le bouton principal en évidence ; <code>width='stretch'</code> l’élargit.</li></ul><div class="try"><b>À explorer :</b> ajoutez ces deux derniers paramètres au bouton « Valider ».</div></section><section id="donnees" data-t="Des saisies au tableau" data-m="10"><h2>Des saisies au tableau</h2><p>Un modèle de Machine Learning attend en général un tableau : <strong>une ligne par fleur, une colonne par caractéristique</strong>, avec les mêmes noms et le même ordre qu’à l’entraînement. Préparer cette ligne maintenant facilitera le module 6.</p><div class="code"><pre class="py">import pandas as pd
+import streamlit as st
+
+with st.form("mesures"):
+    sl = st.number_input("Longueur du sépale (cm)", 0.0, 10.0, 0.0)
+    sw = st.number_input("Largeur du sépale (cm)", 0.0, 10.0, 0.0)
+    pl = st.number_input("Longueur du pétale (cm)", 0.0, 10.0, 0.0)
+    pw = st.number_input("Largeur du pétale (cm)", 0.0, 10.0, 0.0)
+    envoye = st.form_submit_button("Préparer", type="primary")
+
+if envoye:
+    ligne = {"sepal_length": sl, "sepal_width": sw,
+             "petal_length": pl, "petal_width": pw}
+    erreurs = [nom for nom, v in ligne.items() if v &lt;= 0]
+    if erreurs:                      # toutes les erreurs d'un coup
+        st.error("Valeurs à corriger : " + ", ".join(erreurs))
+    else:
+        X = pd.DataFrame([ligne])    # une liste = une ligne
+        st.dataframe(X, hide_index=True)</pre></div><div class="sim"><b>Résultat (simulation HTML)</b><div class="app scroll"><div class="form">Longueur du sépale (cm)<div class="f">5.10</div>Largeur du sépale (cm)<div class="f">3.50</div>Longueur du pétale (cm)<div class="f">1.40</div>Largeur du pétale (cm)<div class="f">0.20</div><p><span class="b">Préparer</span></p></div><div class='scroll'><table><tr><th>sepal_length</th><th>sepal_width</th><th>petal_length</th><th>petal_width</th></tr><tr><td>5.1</td><td>3.5</td><td>1.4</td><td>0.2</td></tr></table></div></div></div><div class="exo"><h3>Exercice 4 : contrôler la cohérence (7 min)</h3><p>Partez de l’exemple. Ajoutez une règle pédagogique : refuser une largeur de pétale supérieure à sa longueur.</p><div class="sim"><b>Résultat (simulation HTML)</b><div class="app scroll"><div class="al er">La largeur du pétale dépasse sa longueur.</div></div></div><details><summary>Voir la correction</summary><div class="code"><pre class="py">import streamlit as st
+
+with st.form("petale"):
+    longueur = st.number_input("Longueur (cm)", 0.1, 10.0, 1.0)
+    largeur = st.number_input("Largeur (cm)", 0.1, 10.0, 2.0)
+    envoye = st.form_submit_button("Vérifier")
+
+if envoye:
+    if largeur &gt; longueur:
+        st.error("La largeur du pétale dépasse sa longueur.")
+    else:
+        st.success("Mesures cohérentes.")</pre></div><p>Les bornes du widget contrôlent chaque champ ; la comparaison entre deux champs se code après l’envoi. La solution isole la règle pour la rendre lisible.</p></details><label class="done"><input type="checkbox" data-k="e4" data-n="Exercice 4 : contrôler la cohérence (7 min)"> Exercice réalisé</label></div></section><section id="fichier" data-t="Importer un CSV" data-m="6"><h2>Importer un CSV</h2><p><code>st.file_uploader</code> renvoie <code>None</code> tant qu’aucun fichier n’est choisi, puis un objet lisible par pandas. <code>type</code> filtre l’extension, pas la validité du contenu.</p><div class="code"><pre class="py">import pandas as pd
+import streamlit as st
+
+fichier = st.file_uploader("Mesures (CSV)", type="csv")
+if fichier is not None:
+    df = pd.read_csv(fichier)
+    st.caption(f"{len(df)} lignes, {len(df.columns)} colonnes")
+    st.dataframe(df.head())</pre></div><div class="sim"><b>Résultat (simulation HTML)</b><div class="app scroll">Mesures (CSV)<div class="f">Glissez un fichier ici &nbsp; <span class='b'>Parcourir</span></div></div></div><div class="try"><b>À explorer :</b> créez dans VS Code un petit CSV de trois lignes et importez-le. Essayez ensuite un séparateur <code>;</code> avec <code>sep=';'</code>.</div></section><section id="projet" data-t="Projet IrisLab, version 2" data-m="16"><h2>Projet IrisLab, version 2</h2><div class="exo"><h3>Exercice 3 : filtre et analyse d’une fleur</h3><p>Faites évoluer <code>app.py</code> (sauvegardez la version 1 avec Git). Conservez le tableau et la métrique, ajoutez le filtre, puis un formulaire : nom et longueur du pétale. À l’envoi, affichez l’espèce dont la longueur d’exemple est la plus proche. Refusez un nom vide ou une longueur absente.</p><div class="sim"><b>Résultat (simulation HTML)</b><div class="app scroll"><h1>IrisLab</h1>Espèces affichées<div class="f"><span class="tag">setosa ×</span><span class="tag">versicolor ×</span><span class="tag">virginica ×</span></div><table><tr><th>espèce</th><th>pétale (cm)</th></tr><tr><td>setosa</td><td>1.4</td></tr><tr><td>versicolor</td><td>4.7</td></tr><tr><td>virginica</td><td>6.0</td></tr></table><p>Espèces<br><span class='m'>3</span></p><h2>Analyser une fleur</h2><div class='form'>Nom<div class="f">Fleur A</div>Longueur du pétale (cm)<div class="f">5.00 &nbsp; − +</div><p><span class="b">Analyser</span></p></div><div class="al ok">Fleur A : espèce la plus proche, versicolor (écart 0.30 cm)</div></div></div><details><summary>Voir la correction</summary><div class="code"><pre class="py">import pandas as pd
+import streamlit as st
+
+st.set_page_config(page_title="IrisLab", page_icon="🌸")
+st.title("IrisLab")
+st.write("Explorer les mesures de fleurs iris.")
+st.info("Version 2 : données d'exemple")
+
+df = pd.DataFrame({"espèce": ["setosa", "versicolor", "virginica"],
+                   "pétale (cm)": [1.4, 4.7, 6.0]})
+
+st.header("Aperçu")
+noms = df["espèce"].tolist()
+choix = st.multiselect("Espèces affichées", noms, default=noms)
+vue = df[df["espèce"].isin(choix)]
+st.dataframe(vue, hide_index=True)
+st.metric("Espèces", vue["espèce"].nunique())
+
+st.header("Analyser une fleur")
+with st.form("analyse"):
+    nom = st.text_input("Nom")
+    longueur = st.number_input("Longueur du pétale (cm)",
+        min_value=0.5, max_value=8.0, value=None, step=0.1)
+    envoye = st.form_submit_button("Analyser")
+
+if envoye:
+    if not nom.strip() or longueur is None:
+        st.error("Renseignez le nom et la longueur.")
+    else:
+        ecarts = (df["pétale (cm)"] - longueur).abs()
+        i = ecarts.idxmin()       # étiquette de la ligne la plus proche
+        st.success(f"{nom} : espèce la plus proche, "
+                   f"{df.loc[i, 'espèce']} (écart {ecarts[i]:.2f} cm)")</pre></div><p>Le filtre est hors formulaire : il agit immédiatement. La comparaison utilise <code>df</code> complet, donc le filtre ne change pas le résultat. C’est une règle simple, <strong>pas un modèle de Machine Learning</strong> : le vrai modèle arrivera au module 6. La simulation montre l’état après saisie et envoi ; au départ, la longueur est vide.</p></details><label class="done"><input type="checkbox" data-k="e3" data-n="Exercice 3 : filtre et analyse d’une fleur"> Exercice réalisé</label></div></section><section id="erreurs" data-t="Erreurs fréquentes" data-m="2"><h2>Erreurs fréquentes</h2><ul><li>Écrire <code>if st.button:</code> sans parenthèses : la condition est toujours vraie.</li><li>Imbriquer un bouton dans le <code>if</code> d’un autre : au second clic, le premier redevient <code>False</code>.</li><li>Oublier le cas vide : <code>""</code>, <code>None</code> ou <code>[]</code>.</li><li>Lancer avec <code>python app.py</code> au lieu de <code>streamlit run app.py</code>.</li></ul></section><section id="quiz" data-t="Vérifiez votre compréhension" data-m="3"><h2>Vérifiez votre compréhension</h2><p>Que renvoie st.button lors d’une relance causée par un slider ?</p><details><summary>Réponse</summary><p>False.</p></details><p>Quand un formulaire transmet-il ses valeurs ?</p><details><summary>Réponse</summary><p>Au clic sur son bouton d’envoi.</p></details><p>Que renvoie un multiselect vide ?</p><details><summary>Réponse</summary><p>Une liste vide.</p></details><p>Pourquoi respecter l’ordre des colonnes ?</p><details><summary>Réponse</summary><p>Le modèle doit recevoir les caractéristiques comme à l’entraînement.</p></details></section><section id="suivi" data-t="Où j’en suis"><h2>Où j’en suis</h2>
+<p id="count"></p><progress id="pg" style="width:100%"></progress>
+<p><b>Terminé :</b> <span id="yes"></span></p><p><b>Reste à faire :</b> <span id="no"></span></p><p><b>Prochaine étape :</b> <span id="next"></span></p>
+<button id="raz">Réinitialiser ma progression</button>
+<p class="note">La progression est enregistrée dans ce navigateur, sur cet appareil. Elle ne suit pas le fichier envoyé ailleurs et disparaît si les données du navigateur sont effacées. Certains navigateurs ne la conservent pas pour un fichier local.</p></section><section id="suite" data-t="Préparation du prochain module"><h2>Préparation du prochain module</h2><p>Vous réutiliserez la relance du script, les boutons et les formulaires. Au module 3 : <code>st.session_state</code> pour corriger le compteur et conserver l’historique des fleurs analysées, puis les fonctions de rappel (callbacks).</p></section></main><button id="top">Haut de page</button><script>
+const $=s=>document.querySelectorAll(s),secs=[...$("section")],K="streamlit-m2";
+let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+secs.forEach(s=>{toc.insertAdjacentHTML("beforeend",`<a href="#${s.id}">${s.dataset.t}${s.dataset.m?`<small>${s.dataset.m} min</small>`:""}</a>`);
+ if(!["suivi","suite","parcours","projet"].includes(s.id))s.insertAdjacentHTML("beforeend",`<label class="done"><input type="checkbox" data-k="${s.id}" data-n="${s.dataset.t}"> Section étudiée</label>`)});
+const boxes=[...$("input[data-k]")];
+function maj(){const r=boxes.filter(b=>b.checked).length/boxes.length;pg2.max=1;pg2.value=r;lvl.textContent=`${Math.round(r*100)} % : ${r==1?"iris en fleur":r>=.6?"bouton":r>=.25?"pousse":"graine"}`;
+ secs.forEach(s=>{const c=[...s.querySelectorAll("input[data-k]")];document.querySelector(`#toc a[href="#${s.id}"]`).classList.toggle("fini",c.length>0&&c.every(b=>b.checked))});
+ const y=boxes.filter(b=>b.checked),n=boxes.filter(b=>!b.checked),f=a=>a.map(b=>b.dataset.n).join(", ")||"rien pour l’instant";
+ count.textContent=`${y.length} étapes sur ${boxes.length}`;pg.max=boxes.length;pg.value=y.length;yes.textContent=f(y);no.textContent=n.length?f(n):"tout est fait";
+ next.textContent=n.length?n[0].dataset.n:"demander le module 3 (Session State)"}
+boxes.forEach(b=>{b.checked=!!st[b.dataset.k];b.onchange=()=>{st[b.dataset.k]=b.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}maj()}});maj();
+raz.onclick=()=>{if(raz.dataset.ok){st={};boxes.forEach(b=>b.checked=false);try{localStorage.removeItem(K)}catch(e){}delete raz.dataset.ok;raz.textContent="Réinitialiser ma progression";maj()}else{raz.dataset.ok=1;raz.textContent="Cliquez encore pour confirmer"}};
+$(".code").forEach(c=>{const b=document.createElement("button");b.className="copy";b.textContent="Copier";c.append(b);
+ b.onclick=async()=>{const t=c.querySelector("pre").textContent;let ok=true;
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();ok=document.execCommand("copy");a.remove()}
+  b.textContent=ok?"Copié":"Échec : sélectionnez le code";setTimeout(()=>b.textContent="Copier",1500)}});
+function scr(){const h=document.documentElement,max=h.scrollHeight-innerHeight;bar.style.width=(max?scrollY/max*100:0)+"%";
+ let cur=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight/3)cur=s});if(scrollY>=max-4)cur=secs.at(-1);
+ $("#toc a").forEach(a=>a.classList.toggle("on",a.hash==="#"+cur.id))}
+addEventListener("scroll",scr);scr();document.getElementById("top").onclick=()=>scrollTo(0,0);
+</script></body></html>
