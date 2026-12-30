@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 3 : Session State</title>
+<style>
+:root{--ink:#17163b;--v:#5b3df5;--c:#ff5d73;--y:#ffc43d;--bg:#eeeafd;--card:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.7 "Segoe UI",system-ui,sans-serif;background:var(--bg) radial-gradient(#cfc6fb 1px,transparent 1px) 0 0/22px 22px}
+header{background:var(--ink);color:#fff;padding:60px 20px;position:relative;overflow:hidden}
+header:before,header:after{content:"";position:absolute;border-radius:50%}
+header:before{width:280px;height:280px;background:var(--v);right:-60px;top:-90px}
+header:after{width:130px;height:130px;background:var(--c);right:150px;bottom:-60px}
+header div{max-width:860px;margin:auto;position:relative;z-index:1}
+h1,h2{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(34px,6vw,56px);margin:0 0 10px;max-width:14ch}
+h2{font-size:28px;margin-top:0;border-left:8px solid var(--c);padding-left:12px}h3{color:var(--v);margin-bottom:6px}
+nav{position:sticky;top:0;z-index:5;background:#fff;display:flex;gap:4px;overflow-x:auto;padding:8px;box-shadow:0 3px 12px #17163b22}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:4px 12px;border-radius:20px}nav a.on{background:var(--v);color:#fff}
+#bar{position:fixed;top:0;left:0;height:5px;background:var(--y);z-index:9}
+main{max-width:860px;margin:auto;padding:0 14px 60px}
+section{background:var(--card);border-radius:18px;padding:26px;margin-top:26px;border-top:5px solid var(--v);scroll-margin-top:60px}
+pre{background:var(--ink);color:#f3f1ff;padding:44px 16px 14px;border-radius:12px;overflow-x:auto;position:relative;font:14px/1.55 Consolas,monospace}
+code{font-family:Consolas,monospace;background:#eeeafd;border-radius:4px;padding:0 4px;color:#3b22b8}pre code{background:none;color:inherit;padding:0}
+.copy{position:absolute;top:8px;right:8px;background:var(--y);border:0;border-radius:6px;padding:4px 10px;cursor:pointer}
+.app{border:2px solid #d9d4f5;border-radius:12px;padding:30px 18px 16px;margin:14px 0;position:relative;font-family:system-ui}
+.app:before{content:"● ● ●  localhost:8501 (simulation HTML)";position:absolute;top:4px;left:12px;font-size:11px;color:#77739b}
+.btn{display:inline-block;border:1px solid #bbb6d6;border-radius:8px;padding:3px 14px;margin:3px}
+.in{background:#f0f2f6;border-radius:8px;padding:6px 12px;margin:2px 0 10px}.ok{background:#e1f6e8;padding:8px 12px;border-radius:8px}.ko{background:#ffe3e7;padding:8px 12px;border-radius:8px}
+.big{font-size:32px}.note{background:#fff5d6;border-left:5px solid var(--y);padding:10px 14px;border-radius:8px}
+table{width:100%;border-collapse:collapse;margin:10px 0}td,th{border:1px solid #ddd8f7;padding:6px 9px;text-align:left;vertical-align:top}th{background:#eeeafd}
+details{border:2px dashed var(--v);border-radius:12px;padding:8px 14px}summary{cursor:pointer;font-weight:700;color:var(--v)}
+.done{display:block;margin-top:14px;font-weight:600}
+#top{position:fixed;right:14px;bottom:14px;background:var(--c);color:#fff;border-radius:30px;padding:8px 14px;text-decoration:none}
+@media(max-width:600px){section{padding:18px 14px}}
+</style></head><body>
+<div id="bar"></div>
+<header id="haut"><div><h1>Donner une mémoire à votre application</h1><p>Module 3 : Session State et callbacks. Environ 1 heure. Projet IrisLab, version 3.</p></div></header>
+<nav></nav>
+<main>
+
+<section id="histoire" data-t="Rappel">
+<h2>D’où venons-nous ?</h2>
+<p>Au module 1, vous avez <strong>affiché</strong> du contenu. Au module 2, vous avez <strong>saisi</strong> des données avec des widgets et des formulaires, puis construit IrisLab version 2. Il manque une chose : l’application ne se souvient pas de vos analyses. Chacune remplace la précédente.</p>
+<p>Un peu d’histoire : Streamlit est apparu en 2019 avec une idée simple, réexécuter tout le script Python à chaque changement. C’est facile à écrire, mais les variables repartent de zéro. <code>st.session_state</code> est arrivé en 2021 (version 0.84) pour conserver certaines valeurs entre deux exécutions.</p>
+<h3>Préparer VS Code</h3>
+<p>Ouvrez votre dossier IrisLab, puis le terminal (Terminal, Nouveau terminal). Pour les essais, créez <code>demo.py</code> ; le projet reste dans <code>app.py</code>.</p>
+<pre><code>py -m pip install --upgrade streamlit pandas
+py -m streamlit run demo.py</code></pre>
+<p>La deuxième commande démarre un petit serveur local et ouvre <code>http://localhost:8501</code>. Après une modification, enregistrez puis cliquez sur « Rerun » dans la page. <strong>Ctrl+C</strong> dans le terminal arrête le serveur ; relancez avec la même commande.</p>
+</section>
+
+<section id="probleme" data-t="Le problème">
+<h2>Pourquoi les variables s’oublient</h2>
+<pre><code>import streamlit as st
+
+compteur = 0                  # exécuté à CHAQUE relance
+if st.button("Ajouter 1"):    # True seulement juste après le clic
+    compteur += 1
+st.write("Compteur :", compteur)</code></pre>
+<div class="app"><span class="btn">Ajouter 1</span><p>Compteur : 1</p><small>Même après cinq clics, on lit toujours 1.</small></div>
+<table><tr><th>Moment</th><th>Ce que fait Python</th><th>Affiché</th></tr>
+<tr><td>Ouverture</td><td>compteur = 0, le bouton renvoie False</td><td>0</td></tr>
+<tr><td>Clic 1</td><td>compteur = 0, le bouton renvoie True, ajout</td><td>1</td></tr>
+<tr><td>Clic 2</td><td>compteur repart à 0, puis ajout</td><td>1</td></tr></table>
+</section>
+
+<section id="etat" data-t="Session State">
+<h2>Session State : la boîte qui reste</h2>
+<p><code>st.session_state</code> se comporte comme un <strong>dictionnaire</strong> : chaque <strong>clé</strong> (un nom) désigne une <strong>valeur</strong> (nombre, texte, liste…). Il est propre à une session, en pratique un onglet. Actualiser la page ou fermer l’onglet l’efface : ce n’est pas une base de données.</p>
+<pre><code>import streamlit as st
+
+if "compteur" not in st.session_state:   # la clé existe-t-elle ?
+    st.session_state.compteur = 0        # créée une seule fois
+
+if st.button("Ajouter 1"):
+    st.session_state.compteur += 1       # lire, ajouter, réécrire
+
+st.write("Compteur :", st.session_state.compteur)</code></pre>
+<div class="app"><span class="btn">Ajouter 1</span><p>Compteur : 3</p><small>Après trois clics.</small></div>
+<table><tr><th>Instruction</th><th>Ce qu’elle fait ou renvoie</th></tr>
+<tr><td><code>"x" in st.session_state</code></td><td>Renvoie <code>True</code> ou <code>False</code>.</td></tr>
+<tr><td><code>st.session_state.x = 0</code></td><td>Crée ou remplace la valeur. Équivaut à <code>st.session_state["x"] = 0</code>.</td></tr>
+<tr><td><code>st.session_state.x</code></td><td>Renvoie la valeur. Erreur si la clé n’existe pas.</td></tr>
+<tr><td><code>del st.session_state["x"]</code></td><td>Supprime la clé.</td></tr></table>
+<p class="note">Sans le <code>if … not in</code>, la valeur serait remise à 0 à chaque relance, et le problème reviendrait.</p>
+<h3>Exercice 1 : compteur complet (8 min)</h3>
+<p>Ajoutez les boutons « Retirer 1 » et « Remettre à zéro ». Le compteur ne doit jamais être négatif. Affichez-le avec <code>st.metric</code>.</p>
+<div class="app"><span class="btn">Ajouter 1</span><span class="btn">Retirer 1</span><span class="btn">Remettre à zéro</span><p>Compteur<br><span class="big">2</span></p></div>
+<details><summary>Voir la correction</summary><pre data-test><code>import streamlit as st
+
+if "compteur" not in st.session_state:
+    st.session_state.compteur = 0
+
+if st.button("Ajouter 1"):
+    st.session_state.compteur += 1
+if st.button("Retirer 1") and st.session_state.compteur > 0:
+    st.session_state.compteur -= 1
+if st.button("Remettre à zéro"):
+    st.session_state.compteur = 0
+
+st.metric("Compteur", st.session_state.compteur)</code></pre><p>La métrique est placée <strong>après</strong> les boutons, pour afficher la valeur déjà mise à jour. La condition <code>&gt; 0</code> bloque les valeurs négatives. Les boutons apparaissent ici les uns sous les autres.</p></details>
+</section>
+
+<section id="cles" data-t="Clés et callbacks">
+<h2>Clés de widgets et callbacks</h2>
+<h3>La clé d’un widget</h3>
+<p>Avec <code>key="prenom"</code>, la valeur du widget est aussi rangée dans <code>st.session_state.prenom</code>. Le widget continue de renvoyer cette valeur (ici un texte, vide au départ).</p>
+<h3>Le callback</h3>
+<p>Un callback est une fonction que Streamlit appelle quand un événement se produit : <code>on_click</code> pour un bouton, <code>on_change</code> pour une saisie. L’ordre est essentiel : <strong>1.</strong> vous agissez, <strong>2.</strong> le callback s’exécute, <strong>3.</strong> le script est relancé de haut en bas.</p>
+<pre data-test><code>import streamlit as st
+
+def effacer():
+    st.session_state.prenom = ""
+
+st.text_input("Prénom", key="prenom")
+st.button("Effacer", on_click=effacer)   # sans parenthèses !
+st.write("Bonjour", st.session_state.prenom)</code></pre>
+<div class="app">Prénom<div class="in">Afi</div><span class="btn">Effacer</span><p>Bonjour Afi</p><small>Après « Effacer », le champ est vide et on lit « Bonjour ».</small></div>
+<p><code>on_click=effacer</code> donne la fonction à Streamlit, qui l’appellera plus tard. <code>on_click=effacer()</code> l’exécuterait immédiatement, à chaque relance.</p>
+<p class="note">Vous ne pouvez pas modifier <code>st.session_state.prenom</code> <strong>après</strong> la création du champ dans la même exécution : Streamlit lève une erreur. Le callback passe avant, il est donc autorisé. Évitez aussi de fournir à la fois <code>value=</code> et une valeur dans Session State pour la même clé.</p>
+<h3>Passer des informations au callback</h3>
+<p><code>args=(5,)</code> transmet 5 à la fonction. La virgule indique à Python qu’il s’agit d’un tuple.</p>
+<h3>Exercice 2 : liste de courses (10 min)</h3>
+<p>Un champ, un bouton « Ajouter » qui enregistre l’article puis vide le champ, et un bouton « Vider la liste ».</p>
+<div class="app">Article<div class="in">&nbsp;</div><span class="btn">Ajouter</span><span class="btn">Vider la liste</span><ul><li>riz</li><li>tomates</li></ul></div>
+<details><summary>Voir la correction</summary><pre data-test><code>import streamlit as st
+
+if "courses" not in st.session_state:
+    st.session_state.courses = []
+
+def ajouter():
+    article = st.session_state.article.strip()
+    if article:
+        st.session_state.courses.append(article)
+        st.session_state.article = ""
+
+def vider():
+    st.session_state.courses = []
+
+st.text_input("Article", key="article")
+st.button("Ajouter", on_click=ajouter)
+st.button("Vider la liste", on_click=vider)
+for a in st.session_state.courses:
+    st.write("-", a)</code></pre><p><code>strip()</code> retire les espaces et refuse donc un article vide. <code>append</code> ajoute à la fin de la liste. À retenir : saisie par la clé, action dans le callback, affichage dans le script.</p></details>
+</section>
+
+<section id="projet3" data-t="IrisLab v3">
+<h2>IrisLab, version 3</h2>
+<h3>Exercice 3 : historique des analyses (15 min)</h3>
+<p>Dans <code>app.py</code>, gardez la version 2, ajoutez chaque analyse réussie à une liste, affichez le nombre d’analyses, le tableau et un bouton pour le vider. Dans un formulaire, seul <code>st.form_submit_button</code> accepte un callback ; ici, le bouton « Vider » est hors formulaire.</p>
+<div class="app"><h3>IrisLab</h3>Espèces affichées<div class="in">setosa × versicolor × virginica ×</div><table><tr><th>espèce</th><th>pétale (cm)</th></tr><tr><td>setosa</td><td>1.4</td></tr><tr><td>versicolor</td><td>4.7</td></tr><tr><td>virginica</td><td>6.0</td></tr></table>Espèces<br><span class="big">3</span><p><b>Analyser une fleur</b></p>Nom<div class="in">Fleur A</div>Longueur du pétale (cm)<div class="in">5.00</div><span class="btn">Analyser</span><p class="ok">Fleur A : versicolor (écart 0.30 cm)</p><b>Historique</b><p>Analyses<br><span class="big">1</span></p><table><tr><th>nom</th><th>pétale (cm)</th><th>espèce</th></tr><tr><td>Fleur A</td><td>5.0</td><td>versicolor</td></tr></table><span class="btn">Vider l’historique</span></div>
+<details><summary>Voir la correction</summary><pre data-test><code>import pandas as pd
+import streamlit as st
+
+st.set_page_config(page_title="IrisLab", page_icon="🌸")
+st.title("IrisLab")
+
+if "historique" not in st.session_state:
+    st.session_state.historique = []
+
+def vider():
+    st.session_state.historique = []
+
+df = pd.DataFrame({"espèce": ["setosa", "versicolor", "virginica"],
+                   "pétale (cm)": [1.4, 4.7, 6.0]})
+noms = df["espèce"].tolist()
+choix = st.multiselect("Espèces affichées", noms, default=noms)
+vue = df[df["espèce"].isin(choix)]
+st.dataframe(vue, hide_index=True)
+st.metric("Espèces", vue["espèce"].nunique())
+
+st.header("Analyser une fleur")
+with st.form("analyse"):
+    nom = st.text_input("Nom")
+    longueur = st.number_input("Longueur du pétale (cm)",
+        min_value=0.5, max_value=8.0, value=None, step=0.1)
+    envoye = st.form_submit_button("Analyser")
+
+if envoye:
+    if not nom.strip() or longueur is None:
+        st.error("Renseignez le nom et la longueur.")
+    else:
+        ecarts = (df["pétale (cm)"] - longueur).abs()
+        i = ecarts.idxmin()
+        espece = df.loc[i, "espèce"]
+        st.session_state.historique.append(
+            {"nom": nom.strip(), "pétale (cm)": longueur, "espèce": espece})
+        st.success(f"{nom} : {espece} (écart {ecarts[i]:.2f} cm)")
+
+st.header("Historique")
+historique = st.session_state.historique
+st.metric("Analyses", len(historique))
+if historique:
+    st.dataframe(pd.DataFrame(historique), hide_index=True)
+    st.button("Vider l'historique", on_click=vider)
+else:
+    st.info("Aucune analyse pour le moment.")</code></pre>
+<table><tr><th>Expression</th><th>Résultat</th></tr><tr><td><code>(colonne - longueur).abs()</code></td><td>Les trois écarts, sans signe.</td></tr><tr><td><code>ecarts.idxmin()</code></td><td>L’étiquette de la ligne au plus petit écart.</td></tr><tr><td><code>df.loc[i, "espèce"]</code></td><td>Le nom de l’espèce sur cette ligne.</td></tr><tr><td><code>pd.DataFrame(historique)</code></td><td>Un tableau : un dictionnaire par ligne.</td></tr></table>
+<p>L’ajout se fait seulement quand <code>envoye</code> vaut True : une relance provoquée par un autre widget ne duplique rien. La règle « espèce la plus proche » n’est pas un modèle de Machine Learning.</p></details>
+</section>
+
+<section id="erreurs" data-t="Erreurs">
+<h2>Erreurs fréquentes</h2>
+<table><tr><th>Erreur</th><th>Correction</th></tr>
+<tr><td>Initialiser sans condition</td><td>Utiliser <code>if "clé" not in st.session_state</code>.</td></tr>
+<tr><td><code>on_click=vider()</code></td><td>Écrire <code>on_click=vider</code>.</td></tr>
+<tr><td>Modifier la clé d’un widget déjà créé</td><td>Le faire dans un callback.</td></tr>
+<tr><td>Croire l’historique permanent</td><td>Il disparaît avec la session.</td></tr></table>
+</section>
+
+<section id="final" data-t="Projet final">
+<h2>Projet final : Mes dépenses (modules 1 à 3)</h2>
+<p>Créez <code>depenses.py</code>, sans recopier IrisLab. Il prolonge le projet du PDF en lui donnant une mémoire. Comptez une à deux séances.</p>
+<ul><li>Un budget saisi, puis un formulaire : libellé, montant, catégorie.</li><li>Un historique conservé, avec refus d’un libellé vide ou d’un montant nul.</li><li>Le total dépensé, le reste et une alerte si le budget est dépassé.</li><li>Un tableau filtrable par catégorie, et des boutons « Annuler la dernière » et « Tout effacer ».</li></ul>
+<div class="app"><h3>Mes dépenses</h3>Budget (FCFA)<div class="in">50000</div>Libellé<div class="in">&nbsp;</div>Montant (FCFA)<div class="in">0</div>Catégorie<div class="in">Repas ▾</div><span class="btn">Ajouter</span><p>Dépensé<br><span class="big">1500 FCFA</span></p><p>Reste<br><span class="big">48500 FCFA</span></p>Catégories<div class="in">Repas ×</div><table><tr><th>libellé</th><th>montant</th><th>catégorie</th></tr><tr><td>Déjeuner</td><td>1500</td><td>Repas</td></tr></table><span class="btn">Annuler la dernière</span><span class="btn">Tout effacer</span></div>
+<p><code>py -m streamlit run depenses.py</code></p>
+<details><summary>Voir la correction</summary><pre data-test><code>import pandas as pd
+import streamlit as st
+
+st.title("Mes dépenses")
+if "depenses" not in st.session_state:
+    st.session_state.depenses = []
+
+def annuler():
+    st.session_state.depenses.pop()      # retire la dernière
+
+def effacer():
+    st.session_state.depenses = []
+
+budget = st.number_input("Budget (FCFA)", min_value=0, value=50000, step=1000)
+with st.form("ajout", clear_on_submit=True):
+    libelle = st.text_input("Libellé")
+    montant = st.number_input("Montant (FCFA)", min_value=0, step=100)
+    categorie = st.selectbox("Catégorie", ["Repas", "Transport", "Études", "Autre"])
+    ajoute = st.form_submit_button("Ajouter")
+
+if ajoute:
+    if libelle.strip() and montant > 0:
+        st.session_state.depenses.append(
+            {"libellé": libelle.strip(), "montant": montant, "catégorie": categorie})
+    else:
+        st.error("Libellé et montant positif obligatoires.")
+
+depenses = st.session_state.depenses
+total = sum(d["montant"] for d in depenses)
+st.metric("Dépensé", f"{total} FCFA")
+st.metric("Reste", f"{budget - total} FCFA")
+if total > budget:
+    st.warning("Budget dépassé.")
+
+if depenses:
+    df = pd.DataFrame(depenses)
+    categories = df["catégorie"].unique().tolist()
+    choix = st.multiselect("Catégories", categories, default=categories)
+    st.dataframe(df[df["catégorie"].isin(choix)], hide_index=True)
+    st.button("Annuler la dernière", on_click=annuler)
+    st.button("Tout effacer", on_click=effacer)</code></pre><p><code>clear_on_submit=True</code> vide le formulaire après chaque envoi, même refusé. <code>sum(...)</code> additionne les montants de toutes les dépenses ; le filtre ne change que le tableau.</p></details>
+</section>
+
+<section id="suivi">
+<h2>Où j’en suis</h2>
+<p id="etat-suivi"></p>
+<p><small>Les cases sont enregistrées dans ce navigateur, sur cet appareil seulement. Elles ne suivent pas le fichier envoyé ailleurs.</small></p>
+<h3>Préparation du prochain module</h3>
+<p>Le module 4 réutilisera Session State et les widgets, et ajoutera la sidebar, les colonnes et les graphiques.</p>
+<p class="note">Consigne à joindre à votre prochaine demande : chaque module contient un projet final cumulatif, des explications détaillées et le même style visuel.</p>
+</section>
+</main>
+<a id="top" href="#haut">Haut de page</a>
+<script>
+const $=s=>[...document.querySelectorAll(s)],secs=$('section[data-t]'),nav=document.querySelector('nav');
+let save={};try{save=JSON.parse(localStorage.getItem('st-m3'))||{}}catch(e){}
+function maj(){const f=secs.filter(s=>save[s.id]).map(s=>s.dataset.t),r=secs.filter(s=>!save[s.id]).map(s=>s.dataset.t);
+document.getElementById('etat-suivi').innerHTML=`<b>${f.length}/${secs.length} terminées.</b><br>Fait : ${f.join(', ')||'rien pour le moment'}.<br>Reste : ${r.join(', ')||'rien'}.<br>Prochaine étape : ${r[0]||'module 4'}.`}
+secs.forEach(s=>{nav.insertAdjacentHTML('beforeend',`<a href="#${s.id}">${s.dataset.t}</a>`);
+const l=document.createElement('label');l.className='done';l.innerHTML='<input type="checkbox"> Section étudiée et exercices réalisés';
+const c=l.firstChild;c.checked=!!save[s.id];c.onchange=()=>{save[s.id]=c.checked;try{localStorage.setItem('st-m3',JSON.stringify(save))}catch(e){}maj()};s.append(l)});
+nav.insertAdjacentHTML('beforeend','<a href="#suivi">Suivi</a>');maj();
+$('pre').forEach(p=>{const b=document.createElement('button');b.className='copy';b.textContent='Copier';
+b.onclick=()=>{const t=p.querySelector('code').textContent,ok=()=>b.textContent='Copié',old=()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy')?ok():b.textContent='Sélectionnez le code';a.remove()};
+navigator.clipboard?navigator.clipboard.writeText(t).then(ok,old):old()};p.append(b)});
+function defile(){const h=document.documentElement;document.getElementById('bar').style.width=100*scrollY/(h.scrollHeight-innerHeight)+'%';
+let cur;$('section').forEach(s=>{if(s.getBoundingClientRect().top<150)cur=s.id});
+$('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+cur))}
+addEventListener('scroll',defile);
+</script></body></html>
